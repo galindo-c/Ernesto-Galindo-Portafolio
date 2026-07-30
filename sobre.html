@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre mí — Ernesto Galindo</title>
+<meta name="description" content="Sobre Ernesto Galindo: enfoque de trabajo, stack y datos de contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<div class="gutter" data-label="Sobre mí" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="sobre.html" aria-current="page">Sobre mí</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" data-mobile-menu>
+  <div class="mobile-menu-top container" style="padding-left:0;padding-right:0;">
+    <span class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></span>
+    <button data-menu-close aria-label="Cerrar menú" style="width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="proyectos.html">Proyectos</a></li>
+    <li><a href="sobre.html">Sobre mí</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <section class="container" style="padding-top:clamp(48px,9vw,88px);padding-bottom:24px;">
+    <span class="eyebrow">Sobre mí</span>
+    <h1 style="font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,5vw,3.25rem);margin-top:14px;max-width:20ch;letter-spacing:-0.01em;">Cómo pienso y con qué construyo.</h1>
+  </section>
+
+  <section class="section container" style="padding-top:24px;">
+    <div class="about-grid">
+      <div>
+        <div class="about-bio" data-bio></div>
+        <div class="skills-list" data-skills></div>
+      </div>
+      <dl class="colophon" data-colophon></dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer container">
+  <span>© <span data-year></span> <span data-bind="nombre">Ernesto Galindo</span> — hecho a mano.</span>
+  <div class="footer-links">
+    <a data-bind="email" href="#">galindo.ernesto@outlook.com</a>
+    <a href="contacto.html">Contacto</a>
+  </div>
+</footer>
+
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

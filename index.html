@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ernesto Galindo — Portafolio</title>
+<meta name="description" content="Portafolio de Ernesto Galindo: desarrollador y constructor de herramientas, documentación y sitios web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<div class="gutter" data-label="Inicio" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="sobre.html">Sobre mí</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" data-mobile-menu>
+  <div class="mobile-menu-top container" style="padding-left:0;padding-right:0;">
+    <span class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></span>
+    <button data-menu-close aria-label="Cerrar menú" style="width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="proyectos.html">Proyectos</a></li>
+    <li><a href="sobre.html">Sobre mí</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <section class="hero container">
+    <p class="hero-index" data-bind="rol">Desarrollador · Constructor de herramientas</p>
+    <h1>Construyo <em>herramientas</em> que la gente realmente usa.</h1>
+    <p class="hero-sub" data-bind="tagline">Diseño y construyo herramientas, documentación y sitios que la gente realmente usa.</p>
+    <div class="hero-actions">
+      <a href="proyectos.html" class="btn btn-accent">Ver proyectos</a>
+      <a href="sobre.html" class="btn btn-ghost">Sobre mí</a>
+    </div>
+    <dl class="hero-meta" data-hero-meta></dl>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Enfoque</span>
+        <h2>Cómo trabajo</h2>
+      </div>
+      <p>Tres ideas que guían cada proyecto, del primer boceto a la versión que termina en producción.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;">
+      <div class="reveal">
+        <span class="mono" style="color:var(--muted);font-size:.8125rem;">01</span>
+        <h3 style="font-size:1.1875rem;margin-top:10px;">Claridad primero</h3>
+        <p style="color:var(--ink-soft);font-size:.9375rem;margin-top:10px;">Cada interfaz y cada documento se diseñan para leerse rápido, sin fricción innecesaria.</p>
+      </div>
+      <div class="reveal">
+        <span class="mono" style="color:var(--muted);font-size:.8125rem;">02</span>
+        <h3 style="font-size:1.1875rem;margin-top:10px;">Sistemas, no parches</h3>
+        <p style="color:var(--ink-soft);font-size:.9375rem;margin-top:10px;">Prefiero resolver el problema de raíz: datos centralizados, componentes reutilizables, código fácil de extender.</p>
+      </div>
+      <div class="reveal">
+        <span class="mono" style="color:var(--muted);font-size:.8125rem;">03</span>
+        <h3 style="font-size:1.1875rem;margin-top:10px;">Terminado de verdad</h3>
+        <p style="color:var(--ink-soft);font-size:.9375rem;margin-top:10px;">Un proyecto no está listo hasta que funciona bien en el detalle: estados vacíos, accesibilidad, rendimiento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Proyectos</span>
+        <h2>Trabajo seleccionado</h2>
+      </div>
+      <p>Una muestra reciente. El listado completo está en la sección de proyectos.</p>
+    </div>
+    <div class="project-grid" data-featured-projects></div>
+    <div style="margin-top:32px;">
+      <a href="proyectos.html" class="btn btn-ghost">Ver todos los proyectos</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer container">
+  <span>© <span data-year></span> <span data-bind="nombre">Ernesto Galindo</span> — hecho a mano.</span>
+  <div class="footer-links">
+    <a data-bind="email" href="#">galindo.ernesto@outlook.com</a>
+    <a href="contacto.html">Contacto</a>
+  </div>
+</footer>
+
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

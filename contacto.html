@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto — Ernesto Galindo</title>
+<meta name="description" content="Contacta a Ernesto Galindo para proyectos y colaboraciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+
+</head>
+<body>
+
+<div class="gutter" data-label="Contacto" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="sobre.html">Sobre mí</a>
+      <a href="contacto.html" aria-current="page">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" data-mobile-menu>
+  <div class="mobile-menu-top container" style="padding-left:0;padding-right:0;">
+    <span class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></span>
+    <button data-menu-close aria-label="Cerrar menú" style="width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="proyectos.html">Proyectos</a></li>
+    <li><a href="sobre.html">Sobre mí</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <section class="section container contact-hero" style="padding-top:clamp(56px,10vw,104px);">
+    <span class="eyebrow">Contacto</span>
+    <h2 style="margin-top:14px;">Cuéntame en qué estás trabajando.</h2>
+    <p style="margin-top:18px;max-width:52ch;color:var(--ink-soft);font-size:1.0625rem;">Respondo correos en un plazo de uno a dos días. Si tienes un proyecto concreto, incluye una idea del alcance y del tiempo con el que cuentas.</p>
+    <a class="contact-primary mono" data-bind="email" href="#">galindo.ernesto@outlook.com</a>
+
+    <div class="contact-columns">
+
+      <div class="contact-form-col">
+        <span class="eyebrow">Formulario</span>
+        <h3>Enviar mensaje</h3>
+        <form class="contact-form" data-contact-form>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-nombre">Nombre <span class="required">*</span></label>
+              <input type="text" id="contact-nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-correo">Correo electrónico <span class="required">*</span></label>
+              <input type="email" id="contact-correo" name="correo" placeholder="tu@correo.com" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-asunto">Asunto <span class="required">*</span></label>
+            <input type="text" id="contact-asunto" name="asunto" placeholder="¿De qué se trata tu mensaje?" required>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-tipo">Tipo de mensaje</label>
+            <select id="contact-tipo" name="tipo">
+              <option>💼 Propuesta de proyecto</option>
+              <option selected>💬 Pregunta técnica</option>
+              <option>🤝 Colaboración</option>
+              <option>✉️ Otro</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-mensaje">Mensaje <span class="required">*</span></label>
+            <textarea id="contact-mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí…" required minlength="20"></textarea>
+            <p class="form-hint">Mínimo 20 caracteres.</p>
+          </div>
+
+          <button type="submit" class="btn btn-accent">Enviar mensaje →</button>
+          <p class="form-status" data-form-status aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="contact-info-col">
+        <span class="eyebrow">Información</span>
+        <h3>Datos de contacto</h3>
+        <div class="contact-grid" data-contact-grid></div>
+        <div class="contact-grid">
+          <div class="contact-cell">
+            <span class="eyebrow">Tiempo de respuesta</span>
+            <p style="margin-top:8px;font-size:.9375rem;">Normalmente en 24–48 horas hábiles.</p>
+          </div>
+          <div class="contact-cell">
+            <span class="eyebrow">¿Sobre qué escribirme?</span>
+            <p style="margin-top:8px;font-size:.9375rem;">Proyectos nuevos, dudas técnicas, colaboraciones o revisiones de algo que ya construí.</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <p class="form-note">Este formulario abre tu cliente de correo con el mensaje ya listo, sin backend ni servicios externos. Si prefieres que se envíe directo sin abrir tu correo, puedes conectar un servicio como <code>Formspree</code> o <code>Web3Forms</code> apuntando la acción de este <code>&lt;form&gt;</code> a su endpoint.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer container">
+  <span>© <span data-year></span> <span data-bind="nombre">Ernesto Galindo</span> — hecho a mano.</span>
+  <div class="footer-links">
+    <a data-bind="email" href="#">galindo.ernesto@outlook.com</a>
+    <a href="index.html">Inicio</a>
+  </div>
+</footer>
+
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var form = document.querySelector('[data-contact-form]');
+  if (!form) return;
+  var status = document.querySelector('[data-form-status]');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    var nombre = form.nombre.value.trim();
+    var correo = form.correo.value.trim();
+    var asunto = form.asunto.value.trim();
+    var tipo = form.tipo.value;
+    var mensaje = form.mensaje.value.trim();
+    var destino = (typeof SITE_DATA !== 'undefined' && SITE_DATA.perfil && SITE_DATA.perfil.email)
+      ? SITE_DATA.perfil.email
+      : 'galindo.ernesto@outlook.com';
+
+    var cuerpo = 'Nombre: ' + nombre + '\nCorreo: ' + correo + '\nTipo: ' + tipo + '\n\n' + mensaje;
+    var mailto = 'mailto:' + destino +
+      '?subject=' + encodeURIComponent('[Portafolio] ' + asunto) +
+      '&body=' + encodeURIComponent(cuerpo);
+
+    window.location.href = mailto;
+    if (status) status.textContent = 'Se abrió tu cliente de correo con el mensaje listo. Solo confírmalo para enviarlo.';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto — Ernesto Galindo</title>
+<meta name="description" content="Ficha de proyecto: proceso, capturas y enlaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<div class="gutter" data-label="Proyecto" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="proyectos.html" aria-current="page">Proyectos</a>
+      <a href="sobre.html">Sobre mí</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" data-mobile-menu>
+  <div class="mobile-menu-top container" style="padding-left:0;padding-right:0;">
+    <span class="nav-brand"><span data-bind="nombre">Ernesto Galindo</span></span>
+    <button data-menu-close aria-label="Cerrar menú" style="width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="proyectos.html">Proyectos</a></li>
+    <li><a href="sobre.html">Sobre mí</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <div class="container" style="padding-top:28px;">
+    <a class="breadcrumb" href="proyectos.html">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L4 8l6 5"/></svg>
+      Volver a proyectos
+    </a>
+  </div>
+
+  <div data-project-detail>
+
+    <section class="container" style="padding-top:20px;padding-bottom:8px;">
+      <span class="eyebrow" data-detail-eyebrow>Plataforma</span>
+      <h1 style="font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,5vw,3.5rem);margin-top:14px;max-width:22ch;letter-spacing:-0.01em;" data-detail-title>Título del proyecto</h1>
+      <p style="margin-top:18px;max-width:60ch;color:var(--ink-soft);font-size:1.0625rem;" data-detail-summary></p>
+
+      <div class="detail-meta" data-detail-meta></div>
+      <div class="detail-actions" data-detail-actions></div>
+    </section>
+
+    <section class="section container">
+      <span class="eyebrow">Capturas</span>
+      <div class="gallery-empty" data-detail-gallery style="margin-top:16px;"></div>
+    </section>
+
+    <section class="section container">
+      <span class="eyebrow">El proyecto</span>
+      <div class="detail-body" data-detail-body style="margin-top:16px;"></div>
+      <div class="skills-list" data-detail-stack></div>
+    </section>
+
+    <section class="section container">
+      <span class="eyebrow">Proceso</span>
+      <div class="process-list" data-detail-process></div>
+    </section>
+
+    <section class="container" data-detail-result-wrap style="padding-bottom:56px;">
+      <span class="eyebrow">Resultado</span>
+      <p style="margin-top:14px;max-width:60ch;font-size:1.0625rem;color:var(--ink-soft);" data-detail-result></p>
+    </section>
+
+    <nav class="project-pagination container" data-detail-pagination aria-label="Otros proyectos"></nav>
+
+  </div>
+
+  <div class="container" data-project-not-found style="display:none;padding-top:40px;padding-bottom:80px;">
+    <span class="eyebrow">404</span>
+    <h1 style="font-family:var(--font-display);font-weight:600;font-size:2rem;margin-top:14px;">No encontramos ese proyecto.</h1>
+    <p style="margin-top:14px;color:var(--ink-soft);max-width:50ch;">Puede que el enlace esté mal escrito o que el proyecto ya no exista.</p>
+    <a class="btn btn-ghost" href="proyectos.html" style="margin-top:24px;display:inline-flex;">Ver todos los proyectos</a>
+  </div>
+
+</main>
+
+<footer class="site-footer container">
+  <span>© <span data-year></span> <span data-bind="nombre">Ernesto Galindo</span> — hecho a mano.</span>
+  <div class="footer-links">
+    <a data-bind="email" href="#">galindo.ernesto@outlook.com</a>
+    <a href="contacto.html">Contacto</a>
+  </div>
+</footer>
+
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -17,7 +17,85 @@
   }catch(e){}
 })();
 </script>
-
+<style>
+  /* Estilos propios de esta página: formulario de contacto */
+  .contact-columns{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    margin-top: 56px;
+    align-items: start;
+  }
+  .contact-columns h3{
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    margin-top: 10px;
+    margin-bottom: 28px;
+  }
+  .contact-form .form-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .contact-form .form-field{ margin-bottom: 20px; }
+  .contact-form label{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .contact-form .required{ color: var(--accent); }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea{
+    width: 100%;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: .9375rem;
+    color: var(--ink);
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder{ color: var(--muted); }
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus{
+    outline: none;
+    border-color: var(--accent);
+    background: var(--paper);
+  }
+  .contact-form textarea{ min-height: 150px; resize: vertical; }
+  .contact-form .form-hint{
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .contact-form button[type="submit"]{ width: 100%; justify-content: center; margin-top: 4px; }
+  .form-status{
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+    color: var(--accent);
+    margin-top: 16px;
+    min-height: 1.2em;
+  }
+  .form-status.is-error{ color: #b3423a; }
+  .contact-form button[type="submit"]:disabled{ opacity: .6; cursor: default; }
+  .contact-info-col .contact-grid{ margin-top: 0; }
+  .contact-info-col .contact-grid + .contact-grid{ margin-top: 20px; }
+  @media (max-width: 860px){
+    .contact-columns{ grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 560px){
+    .contact-form .form-row{ grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
@@ -72,7 +150,12 @@
       <div class="contact-form-col">
         <span class="eyebrow">Formulario</span>
         <h3>Enviar mensaje</h3>
-        <form class="contact-form" data-contact-form>
+        <form
+          id="contactForm"
+          action="https://formspree.io/f/mlgqvadb"
+          method="POST"
+          novalidate
+          class="contact-form" data-contact-form>
           <div class="form-row">
             <div class="form-field">
               <label for="contact-nombre">Nombre <span class="required">*</span></label>
@@ -114,21 +197,12 @@
         <span class="eyebrow">Información</span>
         <h3>Datos de contacto</h3>
         <div class="contact-grid" data-contact-grid></div>
-        <div class="contact-grid">
-          <div class="contact-cell">
-            <span class="eyebrow">Tiempo de respuesta</span>
-            <p style="margin-top:8px;font-size:.9375rem;">Normalmente en 24–48 horas hábiles.</p>
-          </div>
-          <div class="contact-cell">
-            <span class="eyebrow">¿Sobre qué escribirme?</span>
-            <p style="margin-top:8px;font-size:.9375rem;">Proyectos nuevos, dudas técnicas, colaboraciones o revisiones de algo que ya construí.</p>
-          </div>
-        </div>
+        <div class="contact-grid" data-contact-info></div>
       </aside>
 
     </div>
 
-    <p class="form-note">Este formulario abre tu cliente de correo con el mensaje ya listo, sin backend ni servicios externos. Si prefieres que se envíe directo sin abrir tu correo, puedes conectar un servicio como <code>Formspree</code> o <code>Web3Forms</code> apuntando la acción de este <code>&lt;form&gt;</code> a su endpoint.</p>
+    <p class="form-note">Los mensajes se envían directo a mi correo a través de <code>Formspree</code>, sin recargar la página.</p>
   </section>
 
 </main>
@@ -145,29 +219,55 @@
 <script src="js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
+  var infoWrap = document.querySelector('[data-contact-info]');
+  if (infoWrap && typeof SITE_DATA !== 'undefined' && SITE_DATA.infoContacto){
+    infoWrap.innerHTML = SITE_DATA.infoContacto.map(function(i){
+      return '<div class="contact-cell"><span class="eyebrow">' + i.etiqueta + '</span><p style="margin-top:8px;font-size:.9375rem;">' + i.texto + '</p></div>';
+    }).join('');
+  }
+});
+document.addEventListener('DOMContentLoaded', function(){
   var form = document.querySelector('[data-contact-form]');
   if (!form) return;
   var status = document.querySelector('[data-form-status]');
+  var submitBtn = form.querySelector('button[type="submit"]');
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
 
-    var nombre = form.nombre.value.trim();
-    var correo = form.correo.value.trim();
-    var asunto = form.asunto.value.trim();
-    var tipo = form.tipo.value;
-    var mensaje = form.mensaje.value.trim();
-    var destino = (typeof SITE_DATA !== 'undefined' && SITE_DATA.perfil && SITE_DATA.perfil.email)
-      ? SITE_DATA.perfil.email
-      : 'galindo.ernesto@outlook.com';
+    // El formulario lleva novalidate, así que validamos a mano
+    // (sigue mostrando los mismos globos nativos del navegador).
+    if (!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
 
-    var cuerpo = 'Nombre: ' + nombre + '\nCorreo: ' + correo + '\nTipo: ' + tipo + '\n\n' + mensaje;
-    var mailto = 'mailto:' + destino +
-      '?subject=' + encodeURIComponent('[Portafolio] ' + asunto) +
-      '&body=' + encodeURIComponent(cuerpo);
+    if (status){ status.textContent = 'Enviando…'; status.classList.remove('is-error'); }
+    if (submitBtn) submitBtn.disabled = true;
 
-    window.location.href = mailto;
-    if (status) status.textContent = 'Se abrió tu cliente de correo con el mensaje listo. Solo confírmalo para enviarlo.';
+    fetch(form.action, {
+      method: form.method,
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response){
+      if (response.ok){
+        if (status) status.textContent = 'Mensaje enviado. Te responderé pronto.';
+        form.reset();
+      } else {
+        response.json().then(function(data){
+          var msg = (data && data.errors && data.errors.length)
+            ? data.errors.map(function(err){ return err.message; }).join(', ')
+            : 'No se pudo enviar el mensaje. Intenta de nuevo.';
+          if (status){ status.textContent = msg; status.classList.add('is-error'); }
+        }).catch(function(){
+          if (status){ status.textContent = 'No se pudo enviar el mensaje. Intenta de nuevo.'; status.classList.add('is-error'); }
+        });
+      }
+    }).catch(function(){
+      if (status){ status.textContent = 'No hay conexión. Intenta de nuevo en un momento.'; status.classList.add('is-error'); }
+    }).finally(function(){
+      if (submitBtn) submitBtn.disabled = false;
+    });
   });
 });
 </script>

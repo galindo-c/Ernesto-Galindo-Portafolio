@@ -72,29 +72,33 @@ const SITE_DATA = {
     { etiqueta: "¿Sobre qué escribirme?", texto: "Proyectos nuevos, dudas técnicas, colaboraciones o revisiones de algo que ya construí." }
   ],
 
+  // EJEMPLO COMPLETO — usa este nivel de detalle como plantilla al llenar
+  // tus demás proyectos (los otros 3 siguen como placeholders simples).
   proyectos: [
     {
       slug: "manual-interactivo",
       indice: "01",
-      titulo: "Manual interactivo de referencia",
+      titulo: "Manual interactivo de HTML",
       plataforma: "Web",
-      resumen: "Guía de referencia autocontenida en HTML con búsqueda en tiempo real, navegación fija y ejemplos de código resaltados.",
+      resumen: "Manual de referencia autocontenido sobre HTML —tags, semántica, DOM, accesibilidad y SEO— con búsqueda en tiempo real y ejemplos de código listos para copiar.",
       descripcion: [
-        "Manual de referencia pensado para consultarse rápido: todo el contenido vive en un solo archivo HTML autocontenido, sin dependencias externas ni backend.",
-        "El reto principal fue la organización de la información: una barra lateral fija, búsqueda en tiempo real y anclas por sección para que cualquier tema se encuentre en segundos."
+        "Primer volumen de una serie de manuales de referencia técnica, pensado para consultarse mientras se trabaja: cubre etiquetas, semántica, el DOM, accesibilidad y SEO en un solo archivo HTML autocontenido, sin backend ni dependencias externas que puedan romperse con el tiempo.",
+        "El reto no era el contenido en sí, sino la cantidad: organizar un temario extenso sin que se sintiera como un muro de texto. La solución fue tratarlo como una herramienta de consulta, no como un artículo —sidebar fija con jerarquía clara, búsqueda en tiempo real y anclas por sección, para que cualquier tema se encuentre en segundos y no haciendo scroll.",
+        "También sirvió como banco de pruebas: el sistema de diseño (tema oscuro, tipografía, resaltado de sintaxis, botón de copiar código) se construyó pensando en reutilizarse en los siguientes volúmenes de la serie."
       ],
       rol: "Diseño y desarrollo",
-      anio: "2026",
+      anio: "2025",
       estado: "En producción",
-      duracion: "3 semanas",
+      duracion: "3–4 semanas",
       stack: ["HTML", "CSS", "JavaScript"],
       proceso: [
-        { titulo: "Estructura de contenido", texto: "Se organizó el temario completo en secciones y subsecciones antes de escribir una sola línea de código, para que la navegación reflejara cómo se busca la información en la práctica." },
-        { titulo: "Interfaz y navegación", texto: "Sidebar fija con búsqueda en tiempo real, resaltado de sintaxis y botones de copiar código, siguiendo un tema oscuro consistente." },
-        { titulo: "Pruebas de uso", texto: "Se probó la velocidad de búsqueda y la navegación por teclado antes de dar el proyecto por terminado." }
+        { titulo: "Investigación y alcance", texto: "Se definió el temario completo —tags, semántica, DOM, accesibilidad, SEO— antes de escribir una sola línea de código, para no reestructurar a medio camino." },
+        { titulo: "Arquitectura de la información", texto: "El contenido se organizó en secciones y subsecciones que reflejan cómo se busca la información en la práctica, no cómo está ordenada la especificación oficial." },
+        { titulo: "Sistema visual y de código", texto: "Tema oscuro, sidebar fija, resaltado de sintaxis y copiado de código con un clic, con un sistema de componentes pensado para reutilizarse en los siguientes manuales de la serie." },
+        { titulo: "Pruebas de uso", texto: "Se probó la velocidad de búsqueda con el contenido completo cargado, la navegación por teclado y el comportamiento en pantallas pequeñas antes de darlo por terminado." }
       ],
       imagenes: [],
-      resultado: "",
+      resultado: "Primero de una serie de tres manuales (HTML, CSS y WordPress) que comparten el mismo sistema de diseño y de búsqueda, lo que redujo considerablemente el tiempo de construcción de los siguientes dos volúmenes.",
       enlaces: { sitio: "", repo: "", descarga: "" }
     },
     {

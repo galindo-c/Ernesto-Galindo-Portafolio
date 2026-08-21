@@ -76,7 +76,7 @@ const SITE_DATA = {
   // tus demás proyectos (los otros 3 siguen como placeholders simples).
   proyectos: [
       {
-    slug: "luxegis-ecommerce",
+    slug: "Tesor Cahe-ecommerce",
     indice: "01",
     titulo: "Luxegis — Joyería en línea",
     plataforma: "Web",

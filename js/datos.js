@@ -75,9 +75,44 @@ const SITE_DATA = {
   // EJEMPLO COMPLETO — usa este nivel de detalle como plantilla al llenar
   // tus demás proyectos (los otros 3 siguen como placeholders simples).
   proyectos: [
+      {
+    slug: "luxegis-ecommerce",
+    indice: "01",
+    titulo: "Luxegis — Joyería en línea",
+    plataforma: "Web",
+    resumen: "Sitio web de comercio electrónico para joyería fina, con catálogo visual, secciones de contacto y presentación de marca, diseñado con una estética elegante y minimalista.",
+    descripcion: [
+      "Proyecto de diseño y desarrollo de un e‑commerce enfocado en joyería de lujo. Incluye páginas de inicio, productos, contacto y acerca de, todas con un estilo coherente y refinado.",
+      "El reto fue transmitir exclusividad y confianza: se trabajó con una paleta neutra (beige, blanco y dorado), tipografía elegante y fotografías de alta calidad para resaltar cada pieza.",
+      "La arquitectura se pensó para ser clara y accesible: navegación sencilla, formularios de contacto funcionales y secciones informativas que refuerzan la identidad de la marca."
+    ],
+    rol: "Diseño y desarrollo web",
+    anio: "2025",
+    estado: "En producción",
+    duracion: "3–4 semanas",
+    stack: ["HTML", "CSS", "JavaScript", "Wordpress"],
+    proceso: [
+      { titulo: "Investigación y alcance", texto: "Se definió la identidad visual y el flujo de usuario para un e‑commerce de joyería." },
+      { titulo: "Arquitectura de la información", texto: "Se organizaron las secciones clave: inicio, productos, contacto y acerca de." },
+      { titulo: "Sistema visual", texto: "Paleta neutra, tipografía elegante y fotografías de producto en alta resolución." },
+      { titulo: "Pruebas de uso", texto: "Se verificó la navegación en distintos dispositivos y la claridad de los formularios de contacto." }
+    ],
+    imagenes: [
+      "img/tesor/home1.png",
+      "img/tesor/home2.png",
+      "img/tesor/productos.png",
+      "img/tesor/productos2.png",
+      "img/tesor/contacto.png",
+      "img/tesor/contacto2.png",
+      "img/tesor/acercade.png",
+      "img/tesor/acercade2.png"
+    ],
+    resultado: "Un sitio web funcional y atractivo que transmite exclusividad y confianza, con un catálogo visual y secciones claras para reforzar la identidad de la marca.",
+  },
+
     {
       slug: "manual-interactivo",
-      indice: "01",
+      indice: "02",
       titulo: "Manual interactivo de HTML",
       plataforma: "Web",
       resumen: "Manual de referencia autocontenido sobre HTML —tags, semántica, DOM, accesibilidad y SEO— con búsqueda en tiempo real y ejemplos de código listos para copiar.",
@@ -103,7 +138,7 @@ const SITE_DATA = {
     },
     {
       slug: "gestor-inicio-linux",
-      indice: "02",
+      indice: "03",
       titulo: "Gestor de aplicaciones de inicio",
       plataforma: "Escritorio · Linux",
       resumen: "Utilidad de escritorio para gestionar aplicaciones que arrancan con el sistema, con prototipo visual y versión funcional en Python.",
@@ -127,7 +162,7 @@ const SITE_DATA = {
     },
     {
       slug: "sitio-tema-claro-oscuro",
-      indice: "03",
+      indice: "04",
       titulo: "Sitio multi-página con tema claro/oscuro",
       plataforma: "Web",
       resumen: "Sitio estático data-driven, con toggle de tema persistente y componentes de descarga con vista previa en línea.",
@@ -151,7 +186,7 @@ const SITE_DATA = {
     },
     {
       slug: "app-android-ejemplo",
-      indice: "04",
+      indice: "05",
       titulo: "Proyecto de ejemplo (Android)",
       plataforma: "Android",
       resumen: "Describe aquí en una o dos líneas qué hace la app y qué problema resuelve.",

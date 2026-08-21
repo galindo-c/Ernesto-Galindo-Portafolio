@@ -49,6 +49,14 @@ function setupReveal(elements){
   elements.forEach(function(el){ observer.observe(el); });
 }
 
+/* ---------- Imágenes de proyecto: aceptan "ruta.png" o {src, alt} ---------- */
+function imgSrc(img){
+  return (typeof img === 'string') ? img : (img && img.src) || '';
+}
+function imgAlt(img, fallback){
+  return (typeof img === 'string') ? fallback : (img && img.alt) || fallback;
+}
+
 /* ---------- Menú móvil ---------- */
 document.addEventListener('DOMContentLoaded', function(){
   const menuToggle = document.querySelector('[data-menu-toggle]');
@@ -146,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   function renderProjectCard(p){
     const thumb = (p.imagenes && p.imagenes.length)
-      ? '<img src="' + p.imagenes[0].src + '" alt="' + (p.imagenes[0].alt || p.titulo) + '" loading="lazy">'
+      ? '<img src="' + imgSrc(p.imagenes[0]) + '" alt="' + imgAlt(p.imagenes[0], p.titulo) + '" loading="lazy">'
       : '<span class="thumb-placeholder">' + p.indice + '</span>';
     return (
       '<a class="project-card reveal" href="proyecto.html?p=' + p.slug + '">' +
@@ -227,7 +235,7 @@ document.addEventListener('DOMContentLoaded', function(){
   if (gallery){
     if (p.imagenes && p.imagenes.length){
       gallery.innerHTML = p.imagenes.map(function(img){
-        return '<div class="gallery-item"><img src="' + img.src + '" alt="' + (img.alt || p.titulo) + '" loading="lazy"></div>';
+        return '<div class="gallery-item"><img src="' + imgSrc(img) + '" alt="' + imgAlt(img, p.titulo) + '" loading="lazy"></div>';
       }).join('');
       gallery.className = 'gallery';
     } else {
@@ -266,11 +274,15 @@ document.addEventListener('DOMContentLoaded', function(){
 
   const pagination = document.querySelector('[data-detail-pagination]');
   if (pagination){
-    const prev = proyectos[(index - 1 + proyectos.length) % proyectos.length];
-    const next = proyectos[(index + 1) % proyectos.length];
-    pagination.innerHTML =
-      '<a href="proyecto.html?p=' + prev.slug + '"><span class="dir">← Anterior</span><span class="title">' + prev.titulo + '</span></a>' +
-      '<a class="next" href="proyecto.html?p=' + next.slug + '"><span class="dir">Siguiente →</span><span class="title">' + next.titulo + '</span></a>';
+    if (proyectos.length > 1){
+      const prev = proyectos[(index - 1 + proyectos.length) % proyectos.length];
+      const next = proyectos[(index + 1) % proyectos.length];
+      pagination.innerHTML =
+        '<a href="proyecto.html?p=' + prev.slug + '"><span class="dir">← Anterior</span><span class="title">' + prev.titulo + '</span></a>' +
+        '<a class="next" href="proyecto.html?p=' + next.slug + '"><span class="dir">Siguiente →</span><span class="title">' + next.titulo + '</span></a>';
+    } else {
+      pagination.style.display = 'none';
+    }
   }
 
   setupReveal(Array.prototype.slice.call(document.querySelectorAll('.process-item.reveal')));

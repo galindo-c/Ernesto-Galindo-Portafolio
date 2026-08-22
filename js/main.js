@@ -57,6 +57,98 @@ function imgAlt(img, fallback){
   return (typeof img === 'string') ? fallback : (img && img.alt) || fallback;
 }
 
+/* ---------- Lightbox de galería ---------- */
+function setupLightbox(imagenes, fallbackAlt){
+  let box = document.querySelector('[data-lightbox]');
+  if (!box){
+    box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('data-lightbox', '');
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML =
+      '<button class="lightbox-close" data-lightbox-close aria-label="Cerrar">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button>' +
+      '<button class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Anterior">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4L7 12l8 8"/></svg>' +
+      '</button>' +
+      '<div class="lightbox-stage" data-lightbox-stage>' +
+        '<img class="lightbox-img" data-lightbox-img alt="">' +
+      '</div>' +
+      '<button class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Siguiente">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4l8 8-8 8"/></svg>' +
+      '</button>' +
+      '<div class="lightbox-footer"><span class="mono" data-lightbox-counter></span></div>';
+    document.body.appendChild(box);
+  }
+
+  const img = box.querySelector('[data-lightbox-img]');
+  const counter = box.querySelector('[data-lightbox-counter]');
+  const stage = box.querySelector('[data-lightbox-stage]');
+  let current = 0;
+  let lastFocused = null;
+
+  function pad(n){ return String(n).length < 2 ? '0' + n : String(n); }
+
+  function render(i){
+    current = (i + imagenes.length) % imagenes.length;
+    img.classList.remove('is-visible');
+    window.setTimeout(function(){
+      img.onload = function(){ img.classList.add('is-visible'); };
+      img.src = imgSrc(imagenes[current]);
+      img.alt = imgAlt(imagenes[current], fallbackAlt);
+    }, 120);
+    if (counter) counter.textContent = pad(current + 1) + ' / ' + pad(imagenes.length);
+  }
+
+  function open(i, trigger){
+    lastFocused = trigger || document.activeElement;
+    render(i);
+    box.classList.add('is-open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    box.querySelector('[data-lightbox-close]').focus();
+  }
+
+  function close(){
+    box.classList.remove('is-open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+
+  box.querySelector('[data-lightbox-close]').onclick = close;
+  box.querySelector('[data-lightbox-prev]').onclick = function(){ render(current - 1); };
+  box.querySelector('[data-lightbox-next]').onclick = function(){ render(current + 1); };
+  box.onclick = function(e){ if (e.target === box) close(); };
+
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') render(current - 1);
+    if (e.key === 'ArrowRight') render(current + 1);
+  });
+
+  let touchStartX = null;
+  stage.addEventListener('touchstart', function(e){ touchStartX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function(e){
+    if (touchStartX === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 40) render(current + (delta < 0 ? 1 : -1));
+    touchStartX = null;
+  }, { passive: true });
+
+  document.querySelectorAll('[data-lightbox-trigger]').forEach(function(el){
+    el.addEventListener('click', function(){ open(parseInt(el.getAttribute('data-index'), 10) || 0, el); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        open(parseInt(el.getAttribute('data-index'), 10) || 0, el);
+      }
+    });
+  });
+}
+
 /* ---------- Menú móvil ---------- */
 document.addEventListener('DOMContentLoaded', function(){
   const menuToggle = document.querySelector('[data-menu-toggle]');
@@ -234,10 +326,16 @@ document.addEventListener('DOMContentLoaded', function(){
   const gallery = document.querySelector('[data-detail-gallery]');
   if (gallery){
     if (p.imagenes && p.imagenes.length){
-      gallery.innerHTML = p.imagenes.map(function(img){
-        return '<div class="gallery-item"><img src="' + imgSrc(img) + '" alt="' + imgAlt(img, p.titulo) + '" loading="lazy"></div>';
+      gallery.innerHTML = p.imagenes.map(function(img, i){
+        return (
+          '<div class="gallery-item" data-lightbox-trigger data-index="' + i + '" tabindex="0" role="button" aria-label="Ampliar captura ' + (i + 1) + '">' +
+            '<img src="' + imgSrc(img) + '" alt="' + imgAlt(img, p.titulo) + '" loading="lazy">' +
+            '<span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></span>' +
+          '</div>'
+        );
       }).join('');
       gallery.className = 'gallery';
+      setupLightbox(p.imagenes, p.titulo);
     } else {
       gallery.innerHTML = 'Todavía no hay capturas para este proyecto. Agrégalas en <span class="mono">datos.js</span>, en el campo <span class="mono">imagenes</span>.';
       gallery.className = 'gallery-empty';
